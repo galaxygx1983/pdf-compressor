@@ -1,0 +1,38 @@
+{
+  "_comment": "PDF 压缩 Skill 配置文件示例",
+  "_usage": "复制此文件为 config.json 并根据需要修改参数",
+
+  "compression": {
+    "default_method": "pymupdf",
+    "default_image_quality": 50,
+    "default_workers": 4,
+    "recursive_search": true
+  },
+
+  "quality_presets": {
+    "high_compression": {
+      "image_quality": 20,
+      "description": "高压缩 - 适合网络传输、邮件附件"
+    },
+    "balanced": {
+      "image_quality": 50,
+      "description": "平衡压缩 - 日常使用推荐"
+    },
+    "high_quality": {
+      "image_quality": 80,
+      "description": "高质量 - 适合打印、专业文档"
+    }
+  },
+
+  "output": {
+    "suffix": "_compressed",
+    "format": "json",
+    "verbose": true
+  },
+
+  "error_handling": {
+    "fallback_method": "pypdf2",
+    "continue_on_error": false,
+    "log_errors": true
+  }
+}
